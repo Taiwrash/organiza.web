@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Organiza — a quiet Mac app that keeps your Desktop clean, automatically." />
+    <title>Organiza — Desktop file organizer for Mac</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- Nav -->
+    <nav class="nav">
+        <span class="nav-logo">Organiza</span>
+        <div style="display: flex; gap: 16px; align-items: center;">
+            <button id="theme-toggle" class="nav-cta" style="background: none; border: none; cursor: pointer; padding: 0;">Theme</button>
+            <a href="#download" class="nav-cta">Download</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <p class="hero-label">For macOS</p>
+        <h1 class="hero-headline">Your Desktop,<br><em>always clear.</em></h1>
+        <p class="hero-body">
+            Organiza watches your Desktop and silently moves every file
+            to the right folder — sorted by type, the moment it appears.
+        </p>
+        <a href="#download" class="btn-primary" id="hero-cta">Download for Mac</a>
+    </section>
+
+    <!-- Divider -->
+    <div class="rule"></div>
+
+    <!-- How it works -->
+    <section class="section" id="how">
+        <h2 class="section-label">How it works</h2>
+        <ol class="steps">
+            <li class="step">
+                <span class="step-num">01</span>
+                <div>
+                    <strong>Choose a destination folder.</strong>
+                    Pick any folder on your Mac. Organiza will sort into it.
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">02</span>
+                <div>
+                    <strong>Press Start.</strong>
+                    Organiza begins watching your Desktop in the background.
+                </div>
+            </li>
+            <li class="step">
+                <span class="step-num">03</span>
+                <div>
+                    <strong>Forget about it.</strong>
+                    Files land on your Desktop and disappear into place — automatically.
+                </div>
+            </li>
+        </ol>
+    </section>
+
+    <div class="rule"></div>
+
+    <!-- Features -->
+    <section class="section" id="features">
+        <h2 class="section-label">Principles</h2>
+        <ul class="feature-grid">
+            <li class="feature">
+                <h3>Sorts by file type</h3>
+                <p>PDFs, images, spreadsheets, code — each extension gets its own subfolder, automatically named.</p>
+            </li>
+            <li class="feature">
+                <h3>Never overwrites</h3>
+                <p>If a file with the same name exists, Organiza appends a number. No data is ever lost.</p>
+            </li>
+            <li class="feature">
+                <h3>Waits for downloads</h3>
+                <p>Large files being written are left alone until they finish. No corrupted half-downloads.</p>
+            </li>
+            <li class="feature">
+                <h3>No cloud. No account.</h3>
+                <p>Organiza is a plain Mac application. Nothing leaves your machine.</p>
+            </li>
+        </ul>
+    </section>
+
+    <div class="rule"></div>
+
+    <!-- Download -->
+    <section class="section section--center" id="download">
+        <h2 class="download-headline">Ready to clear your Desktop?</h2>
+        
+        <div class="download-options">
+            <a href="https://github.com/taiwrash/organiza/releases/latest" class="btn-primary" target="_blank" rel="noopener">Download from GitHub</a>
+        </div>
+        
+        <p class="download-note">macOS 13 or later &nbsp;·&nbsp; Apple Silicon &amp; Intel &nbsp;·&nbsp; Open Source</p>
+
+        <div class="install-instructions">
+            <h3>How to install on Mac:</h3>
+            <ol style="text-align: left; max-width: 400px; margin: 1rem auto; padding-left: 1.5rem; line-height: 1.6;">
+                <li>Download the <strong>.app.zip</strong> file from the latest Release.</li>
+                <li>Unzip the file and drag <strong>Organiza.app</strong> into your Applications folder.</li>
+                <li>Right-click the app and click "Open" (required on first launch for open-source apps).</li>
+                <li>Grant Organiza permission to access your Desktop when prompted.</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <span>© 2026 Rasheed Mudasiru</span>
+        <span>Organiza</span>
+    </footer>
+
+    <script>
+        const toggle = document.getElementById('theme-toggle');
+        const root = document.documentElement;
+        
+        // Check local storage or system preference
+        const storedTheme = localStorage.getItem('theme');
+        const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        
+        if (storedTheme === 'dark' || (!storedTheme && systemPrefersDark)) {
+            root.setAttribute('data-theme', 'dark');
+        }
+
+        toggle.addEventListener('click', () => {
+            const currentTheme = root.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                root.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+            } else {
+                root.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+    </script>
+</body>
+</html>
