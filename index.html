@@ -6,9 +6,6 @@
     <meta name="description" content="Organiza — a quiet Mac app that keeps your Desktop clean, automatically." />
     <title>Organiza — Desktop file organizer for Mac</title>
     
-    <!-- Privacy-first analytics -->
-    <script defer data-domain="taiwrash.github.io" src="https://plausible.io/js/script.js"></script>
-    
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
@@ -103,6 +100,7 @@
         </div>
         
         <p class="download-note">macOS 13 or later &nbsp;·&nbsp; Apple Silicon &amp; Intel &nbsp;·&nbsp; Open Source</p>
+        <p class="download-note" id="live-download-count" style="margin-top: 8px; opacity: 0.8;"></p>
 
         <div class="install-instructions">
             <h3>How to install on Mac:</h3>
@@ -143,6 +141,30 @@
                 localStorage.setItem('theme', 'dark');
             }
         });
+
+        // Fetch live download count from GitHub Releases
+        async function fetchDownloads() {
+            try {
+                const response = await fetch('https://api.github.com/repos/taiwrash/organiza/releases');
+                const releases = await response.json();
+                let total = 0;
+                
+                for (const release of releases) {
+                    for (const asset of release.assets) {
+                        total += asset.download_count;
+                    }
+                }
+                
+                const countEl = document.getElementById('live-download-count');
+                if (total > 0 && countEl) {
+                    countEl.innerHTML = `Total downloads: <strong>${total}</strong>`;
+                }
+            } catch (error) {
+                console.error('Failed to fetch GitHub stats', error);
+            }
+        }
+        
+        fetchDownloads();
     </script>
 </body>
 </html>
